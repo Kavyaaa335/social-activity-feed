@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Social Activity Feed</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header-left">
+      <div class="logo-circle">S</div>
+      <div>
+        <h1>Social Activity Feed</h1>
+        <p class="subtitle">Posts · Likes · Follows · Activity</p>
+      </div>
+    </div>
+    <div class="app-header-right">
+      <span id="current-user"></span>
+      <button id="logout-btn" class="btn ghost hidden">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- AUTH SECTION -->
+    <section id="auth-section" class="auth-section">
+      <div class="auth-card card">
+        <div class="auth-tabs">
+          <button id="tab-login" class="tab active">Login</button>
+          <button id="tab-signup" class="tab">Signup</button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="login-form" class="auth-form">
+          <h2>Welcome back 👋</h2>
+          <p class="hint">Log in to continue where you left off.</p>
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn primary full-width">Login</button>
+          <p id="login-message" class="message"></p>
+        </form>
+
+        <!-- SIGNUP FORM -->
+        <form id="signup-form" class="auth-form hidden">
+          <h2>Create account ✨</h2>
+          <p class="hint">Join the network and start posting.</p>
+          <div class="form-group">
+            <label for="signup-name">Name</label>
+            <input type="text" id="signup-name" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label for="signup-email">Email</label>
+            <input type="email" id="signup-email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <input type="password" id="signup-password" placeholder="Choose a strong password" required>
+          </div>
+          <button type="submit" class="btn primary full-width">Signup</button>
+          <p id="signup-message" class="message"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- APP SECTION -->
+    <section id="app-section" class="hidden app-section">
+      <div class="app-layout">
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar-left">
+          <div class="card profile-card" id="profile-card">
+            <div class="profile-avatar" id="profile-avatar">U</div>
+            <div>
+              <h2 id="profile-name">User</h2>
+              <p class="muted small">Click to view profile details</p>
+            </div>
+          </div>
+
+          <div class="card profile-details hidden" id="profile-details-card">
+            <p class="muted"><strong>Email:</strong> <span id="profile-email"></span></p>
+            <p class="muted">
+              <strong>Role:</strong>
+              <span id="profile-role" class="role-pill">user</span>
+            </p>
+            <div class="profile-following">
+              <p class="muted"><strong>Following (this session)</strong></p>
+              <ul id="profile-following-list" class="following-list"></ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Quick actions</h3>
+            <button id="refresh-btn" class="btn secondary full-width">Refresh feed</button>
+          </div>
+        </aside>
+
+        <!-- CENTER COLUMN -->
+        <section class="center-column">
+          <!-- CREATE POST CARD -->
+          <div class="card">
+            <h2>Create a post</h2>
+            <form id="post-form">
+              <textarea id="post-content" placeholder="Share something with your network..." required></textarea>
+              <div class="post-actions">
+                <p id="post-message" class="message"></p>
+                <button type="submit" class="btn primary">Post</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- FEED CARD -->
+          <div class="card">
+            <div class="card-header">
+              <h2>Activity feed</h2>
+              <span class="pill">Live</span>
+            </div>
+            <div id="feed-list" class="list"></div>
+          </div>
+
+          <!-- POSTS CARD -->
+          <div class="card">
+            <div class="card-header">
+              <h2>All posts</h2>
+            </div>
+            <div id="posts-list" class="list posts-list"></div>
+          </div>
+        </section>
+
+        <!-- RIGHT SIDEBAR -->
+        <aside class="sidebar-right">
+          <div class="card">
+            <div class="card-header">
+              <h2>People</h2>
+              <span class="pill muted-pill">Follow · Block</span>
+            </div>
+            <div id="users-list" class="list users-list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
