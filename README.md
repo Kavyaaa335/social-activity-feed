@@ -124,3 +124,4 @@ The complete API testing collection is included via Postman:
 * Ensured permissions logic across User/Admin/Owner
 * Designed feed that logs every meaningful interaction
 * Avoided breaking API while improving frontend UX
+
